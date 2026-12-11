@@ -21,6 +21,13 @@ The target variable is Personality, which contains two classes: Introvert and Ex
 
 Missing numerical values were replaced with the median, while missing categorical values were replaced with the mode. These values were calculated using only the training subset to prevent data leakage.
 
+I examined whether missing categorical values were related to personality type using the original training subset. 
+Introverts had higher missing-value rates for Stage_fear (15.37% compared
+to 8.47%) and Drained_after_socializing (13.89% compared to
+3.33%). Although this suggests a relationship between
+missingness and personality type, I retained mode imputation
+for simplicity.
+
 The ID column was excluded from the model because it serves only as an identifier. No duplicate records or unexpected categorical values were found.
 
 Using the IQR method, 1,653 potential outliers were identified in Time_spent_Alone. These observations were retained because the values were realistic and contained useful information for predicting personality. Further investigation showed that 93.54% of the potential outliers in the training subset were introverts.
@@ -53,9 +60,16 @@ Initially, I trained a decision tree classifier without restricting its maximum 
 
 The final decision tree achieved a validation accuracy of 96.69%, outperforming both the majority-class baseline of 73.95% and the feature-based baseline of 92.44%.
 
+The feature-based baseline used Time_spent_Alone to predict
+personality. Individuals who spent four or more hours alone
+were classified as introverts, while those who spent fewer
+than four hours alone or had missing values were classified
+as extroverts. This rule achieved a validation accuracy of 92.44%.
+
 When evaluated on the held-out testing subset, the model achieved an accuracy of 97.27%, correctly classifying 2,703 out of 2,779 observations.
 
 The model achieved an F1-score of 0.98 for extroverts and 0.95 for introverts, demonstrating strong performance across both personality classes despite the class imbalance.
+
 | Evaluation | Accuracy |
 |---|---:|
 | Majority-Class Baseline | 73.95% |
